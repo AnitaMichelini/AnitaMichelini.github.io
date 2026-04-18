@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anabela Michelini — Desarrolladora Frontend</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f7f5f0;
+      --surface: #ffffff;
+      --text: #1a1814;
+      --muted: #6b6760;
+      --hint: #b0ada8;
+      --border: rgba(26,24,20,0.1);
+      --purple: #534AB7;
+      --purple-light: #EEEDFE;
+      --purple-mid: #AFA9EC;
+      --teal: #0F6E56;
+      --teal-light: #E1F5EE;
+      --coral: #993C1D;
+      --coral-light: #FAECE7;
+      --blue: #185FA5;
+      --blue-light: #E6F1FB;
+      --amber: #854F0B;
+      --amber-light: #FAEEDA;
+      --accent: #534AB7;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,245,240,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 56px;
+    }
+    .nav-name { font-family: 'DM Serif Display', serif; font-size: 17px; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 1.5rem; }
+    .nav-links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* LAYOUT */
+    main { max-width: 780px; margin: 0 auto; padding: 0 1.5rem 6rem; }
+
+    /* HERO */
+    .hero {
+      padding: 5rem 0 4rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; font-weight: 500; color: var(--purple);
+      background: var(--purple-light); padding: 4px 12px;
+      border-radius: 99px; margin-bottom: 1.25rem;
+      animation: fadeUp 0.5s ease both;
+    }
+    .hero-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--purple); display: block; }
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+      animation: fadeUp 0.5s 0.1s ease both;
+    }
+    .hero h1 em { font-style: italic; color: var(--purple); }
+    .hero-sub {
+      font-size: 15px; color: var(--muted); max-width: 480px; line-height: 1.7;
+      animation: fadeUp 0.5s 0.2s ease both;
+    }
+    .hero-links {
+      display: flex; gap: 10px; flex-wrap: wrap; margin-top: 2rem;
+      animation: fadeUp 0.5s 0.3s ease both;
+    }
+    .btn {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px; font-weight: 500;
+      padding: 8px 18px; border-radius: 8px;
+      text-decoration: none; transition: all 0.2s;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary {
+      background: var(--text); color: var(--bg);
+    }
+    .btn-primary:hover { background: var(--purple); }
+    .btn-outline {
+      border: 1px solid var(--border); color: var(--text); background: transparent;
+    }
+    .btn-outline:hover { background: var(--surface); border-color: var(--purple-mid); }
+    .hero-avatar {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: var(--purple-light);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 24px; color: var(--purple);
+      border: 3px solid var(--surface);
+      animation: fadeUp 0.5s 0.15s ease both;
+      flex-shrink: 0;
+    }
+
+    /* SECTIONS */
+    section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+    section:last-child { border-bottom: none; }
+    .section-label {
+      font-size: 11px; font-weight: 500; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--hint);
+      margin-bottom: 1.5rem;
+    }
+
+    /* STATS */
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .stat { background: var(--surface); padding: 1.25rem 1.5rem; }
+    .stat-val { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--text); line-height: 1; }
+    .stat-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+    /* SKILLS */
+    .skills-group { margin-bottom: 1.25rem; }
+    .skills-group:last-child { margin-bottom: 0; }
+    .skills-group-label { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: 12px; font-weight: 500; padding: 4px 12px;
+      border-radius: 99px; transition: transform 0.15s;
+    }
+    .tag:hover { transform: translateY(-1px); }
+    .tag-purple { background: var(--purple-light); color: var(--purple); }
+    .tag-teal { background: var(--teal-light); color: var(--teal); }
+    .tag-blue { background: var(--blue-light); color: var(--blue); }
+    .tag-amber { background: var(--amber-light); color: var(--amber); }
+    .tag-coral { background: var(--coral-light); color: var(--coral); }
+
+    /* PROJECTS */
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.75rem;
+      margin-bottom: 1rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative; overflow: hidden;
+    }
+    .project-card:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+    .project-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    }
+    .project-card.tfg::before { background: var(--purple); }
+    .project-card.carniceria::before { background: var(--teal); }
+    .project-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; gap: 1rem; }
+    .project-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; line-height: 1.25; color: var(--text); }
+    .project-badge { font-size: 11px; font-weight: 500; padding: 3px 10px; border-radius: 99px; white-space: nowrap; flex-shrink: 0; }
+    .project-desc { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 12px; }
+    .project-challenge {
+      font-size: 13px; color: var(--muted); line-height: 1.6;
+      padding: 10px 14px; margin-bottom: 14px;
+      border-left: 2px solid var(--purple-mid);
+      font-style: italic;
+    }
+    .project-card.carniceria .project-challenge { border-left-color: #5DCAA5; }
+    .project-note { font-size: 12px; color: var(--teal); background: var(--teal-light); border-radius: 8px; padding: 7px 12px; margin-top: 12px; }
+
+    /* EXPERIENCE */
+    .exp-item { display: grid; grid-template-columns: 1fr auto; gap: 1rem; padding: 1.25rem 0; border-bottom: 1px solid var(--border); }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-role { font-size: 15px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .exp-where { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .exp-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .exp-date { font-size: 12px; color: var(--hint); white-space: nowrap; padding-top: 3px; }
+
+    /* EDUCATION */
+    .edu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .edu-item { background: var(--surface); padding: 1.25rem 1.5rem; }
+    .edu-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 3px; }
+    .edu-sub { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+    .pill-active { font-size: 10px; font-weight: 500; background: var(--teal-light); color: var(--teal); padding: 1px 8px; border-radius: 99px; }
+
+    /* FOOTER */
+    footer {
+      text-align: center; padding: 3rem 1.5rem;
+      font-size: 13px; color: var(--hint);
+      border-top: 1px solid var(--border);
+      max-width: 780px; margin: 0 auto;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-avatar { display: none; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      .project-header { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-name">Anabela Michelini</span>
+    <div class="nav-links">
+      <a href="#proyectos">Proyectos</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#formacion">Formación</a>
+      <a href="mailto:michelinianabela@hotmail.com">Contacto</a>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div>
+        <div class="hero-tag">Disponible para nuevas oportunidades</div>
+        <h1>Desarrolladora<br /><em>frontend</em> &amp;<br />analista en sistemas</h1>
+        <p class="hero-sub">Licenciada en Informática con experiencia en desarrollo web institucional. Especialización en curso en Inteligencia Artificial. Bahía Blanca, Argentina.</p>
+        <div class="hero-links">
+          <a href="mailto:michelinianabela@hotmail.com" class="btn btn-primary">✉ Escribime</a>
+          <a href="https://www.linkedin.com/in/anabela-michelini-59262b306/" target="_blank" class="btn btn-outline">in LinkedIn</a>
+          <a href="https://github.com/AnitaMichelini" target="_blank" class="btn btn-outline">⌥ GitHub</a>
+          <a href="https://drive.google.com/file/d/1o8rz3FETWmMz7JjP4WG6ndvQV9ssQj_W/view?usp=sharing" class="btn btn-outline">↓ Descargar CV</a>
+        </div>
+      </div>
+      <div class="hero-avatar">ADM</div>
+    </section>
+
+    <!-- STATS -->
+    <section>
+      <div class="section-label">En números</div>
+      <div class="stats">
+        <div class="stat">
+          <div class="stat-val">2</div>
+          <div class="stat-lbl">Proyectos publicados</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">1–2</div>
+          <div class="stat-lbl">Años de experiencia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-val">6+</div>
+          <div class="stat-lbl">Tecnologías</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HABILIDADES -->
+    <section>
+      <div class="section-label">Habilidades técnicas</div>
+      <div class="skills-group">
+        <div class="skills-group-label">Frontend</div>
+        <div class="tags">
+          <span class="tag tag-purple">React</span>
+          <span class="tag tag-purple">JavaScript</span>
+          <span class="tag tag-purple">HTML5</span>
+          <span class="tag tag-purple">CSS3</span>
+          <span class="tag tag-coral">D3.js</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">Análisis y sistemas</div>
+        <div class="tags">
+          <span class="tag tag-teal">Análisis de sistemas</span>
+          <span class="tag tag-teal">Relevamiento de requerimientos</span>
+          <span class="tag tag-teal">Modelado de datos</span>
+        </div>
+      </div>
+      <div class="skills-group">
+        <div class="skills-group-label">IA y formación continua</div>
+        <div class="tags">
+          <span class="tag tag-blue">Machine Learning</span>
+          <span class="tag tag-blue">Especialización IA (en curso)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROYECTOS -->
+    <section id="proyectos">
+      <div class="section-label">Proyectos</div>
+
+      <div class="project-card tfg">
+        <div class="project-header">
+          <div class="project-title">Aprendiendo redes neuronales: plataforma educativa para niños y adolescentes</div>
+          <span class="project-badge" style="background:var(--purple-light);color:var(--purple);">TFG · Licenciatura</span>
+        </div>
+        <p class="project-desc">Aplicación web interactiva que enseña conceptos de inteligencia artificial a través de simulaciones en tiempo real, juegos educativos y actividades guiadas. Los usuarios modifican parámetros de una red neuronal y observan su comportamiento al instante, favoreciendo el aprendizaje por exploración. Diseñada con foco en usabilidad para públicos sin conocimiento técnico previo.</p>
+        <div class="project-challenge">El desafío: traducir conceptos matemáticos abstractos en experiencias visuales comprensibles para distintas edades, sin sacrificar precisión conceptual.</div>
+        <div class="tags">
+          <span class="tag tag-purple">React</span>
+          <span class="tag tag-coral">D3.js</span>
+          <span class="tag tag-blue">Visualización de datos</span>
+          <span class="tag tag-teal">UX educativo</span>
+          <span class="tag tag-amber">IA educativa</span>
+        </div>
+        <div class="project-note">Simulaciones en tiempo real · Roadmap: integración de TensorFlow.js</div>
+      </div>
+
+      <div class="project-card carniceria">
+        <div class="project-header">
+          <div class="project-title">Sistema de gestión para negocio local</div>
+          <span class="project-badge" style="background:var(--teal-light);color:var(--teal);">Proyecto real</span>
+        </div>
+        <p class="project-desc">Aplicación web para digitalizar la gestión de ventas, inventario y clientes de una carnicería. Reemplaza el registro manual en papel por una interfaz simple y accesible, pensada para usuarios sin experiencia técnica. El foco estuvo en que cualquier persona pudiera operarla sin capacitación previa.</p>
+        <div class="project-challenge">El desafío: diseñar una interfaz lo suficientemente simple para un usuario no técnico, sin perder funcionalidad. Cada decisión partió de observar cómo trabajaba el negocio realmente.</div>
+        <div class="tags">
+          <span class="tag tag-purple">JavaScript</span>
+          <span class="tag tag-purple">CSS3</span>
+          <span class="tag tag-blue">HTML5</span>
+          <span class="tag tag-teal">UX para usuarios no técnicos</span>
+          <span class="tag tag-amber">Gestión de datos</span>
+        </div>
+        <div class="project-note">Desarrollado para un negocio real · Relevamiento con el dueño del local</div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia">
+      <div class="section-label">Experiencia</div>
+      <div>
+        <div class="exp-item">
+          <div>
+            <div class="exp-role">Desarrolladora web</div>
+            <div class="exp-where">Armada Argentina · Bahía Blanca</div>
+            <div class="exp-desc">Desarrollo y mantenimiento de aplicaciones web institucionales en entornos con altos requisitos de seguridad, formalidad técnica y documentación.</div>
+          </div>
+          <div class="exp-date">Actualidad</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="formacion">
+      <div class="section-label">Formación</div>
+      <div class="edu-grid">
+        <div class="edu-item">
+          <div class="edu-title">Licenciatura en Informática</div>
+          <div class="edu-sub">Universidad · Bahía Blanca</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Analista en Sistemas</div>
+          <div class="edu-sub">Título técnico</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-title">Especialización en IA</div>
+          <div class="edu-sub">En curso <span class="pill-active">Cursando</span></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Anabela Daiana Michelini · Bahía Blanca, Argentina</p>
+    <p style="margin-top: 6px;">
+      <a href="mailto:michelinianabela@hotmail.com" style="color:var(--purple);text-decoration:none;">michelinianabela@hotmail.com</a>
+      &nbsp;·&nbsp;
+      <a href="https://www.linkedin.com/in/anabela-michelini-59262b306/" target="_blank" style="color:var(--purple);text-decoration:none;">LinkedIn</a>
+      &nbsp;·&nbsp;
+      <a href="https://github.com/AnitaMichelini" target="_blank" style="color:var(--purple);text-decoration:none;">GitHub</a>
+    </p>
+  </footer>
+
+</body>
+</html>
